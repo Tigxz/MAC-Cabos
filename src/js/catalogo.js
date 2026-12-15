@@ -71,7 +71,6 @@ const renderCards = (productList) => {
                     <p class="product-card-variant-count">${item.variants.length} variação(es)</p>
                     <p class="product-card-code">Código: ${product.code}</p>
                     <div class="product-card-footer">
-                        <span class="product-card-price">${product.price}</span>
                         <span class="product-card-btn">Ver Produto &rarr;</span>
                     </div>
                 </a>

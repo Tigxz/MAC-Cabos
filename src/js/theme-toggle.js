@@ -49,9 +49,10 @@
     document.addEventListener('DOMContentLoaded', function () {
         const btn = document.getElementById('theme-toggle-btn');
         const header = document.querySelector('header');
+        const actionsContainer = header && header.querySelector('.topo-actions');
         
         // Move theme toggle button to header and group it with the CTA button
-        if (btn && header) {
+        if (btn && header && !actionsContainer) {
             const ctaBtn = header.querySelector('.btn-outline');
             if (ctaBtn) {
                 const actionsContainer = document.createElement('div');
@@ -70,14 +71,16 @@
         // Re-apply so the icon is correct after DOM load
         applyTheme(getSavedTheme());
 
-        // Create and add floating WhatsApp button where the theme toggle was
-        const waBtn = document.createElement('a');
-        waBtn.id = 'floating-whatsapp-btn';
-        waBtn.href = 'https://wa.me/5511977709800';
-        waBtn.target = '_blank';
-        waBtn.rel = 'noopener';
-        waBtn.setAttribute('aria-label', 'Fale conosco no WhatsApp');
-        waBtn.innerHTML = '<i class="fab fa-whatsapp"></i>';
-        document.body.appendChild(waBtn);
+        // Avoid adding a second floating WhatsApp link on pages with their own.
+        if (!document.getElementById('floating-whatsapp-btn') && !document.querySelector('.whatsapp-flutuante')) {
+            const waBtn = document.createElement('a');
+            waBtn.id = 'floating-whatsapp-btn';
+            waBtn.href = 'https://wa.me/5511977709800';
+            waBtn.target = '_blank';
+            waBtn.rel = 'noopener';
+            waBtn.setAttribute('aria-label', 'Fale conosco no WhatsApp');
+            waBtn.innerHTML = '<i class="fab fa-whatsapp"></i>';
+            document.body.appendChild(waBtn);
+        }
     });
 })();

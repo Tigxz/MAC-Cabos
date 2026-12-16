@@ -23,6 +23,12 @@ const lineSummaries = {
 };
 
 const lineBulletPoints = {
+    'Fio Multicanal': [
+        'Cada canal com capa preta, numerado um a um.',
+        'Fita de alumínio e dreno estanhado em cada canal.',
+        'Par vermelho e branco em cobre estanhado de 0,20 mm².',
+        'Capa externa preta, emborrachada e extra flexível.'
+    ],
     'Classic': [
         'Matérias-primas de alta qualidade resultando em timbres mais nítidos.',
         'Blindagem espiral + semicondutora que reduz interferências externas.',
@@ -101,7 +107,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 <td>${p.name}</td>
                 <td>${p.length}</td>
                 <td>${p.connector}</td>
-                <td style="color: var(--primary-cyan); font-weight: bold;">${p.price}</td>
+                <td><button type="button" class="btn-cotar" data-orc="${p.name} (código ${p.code})">Pedir cotação</button></td>
             </tr>
         `).join('');
 
@@ -130,7 +136,7 @@ window.addEventListener('DOMContentLoaded', () => {
                                 <th>DESCRIÇÃO</th>
                                 <th>TAMANHO</th>
                                 <th>CONECTOR</th>
-                                <th>PREÇO</th>
+                                <th>COTAÇÃO</th>
                             </tr>
                         </thead>
                         <tbody>

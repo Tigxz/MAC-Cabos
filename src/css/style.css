@@ -2728,3 +2728,14 @@ footer {
         font-size: 14px;
     }
 }
+
+/* rodapé com duas colunas: contato e produtos */
+.footer-grid { grid-template-columns: 2fr 1fr; }
+@media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* botão de cotação na tabela das linhas */
+.btn-cotar { min-height: 40px; padding: 0 16px; border: 0; background: #00b4ec; color: #00131b; font: 600 14px/1 'Oswald', sans-serif; white-space: nowrap; cursor: pointer; }
+.btn-cotar:hover { background: #4fd0f7; }
+.product-actions { flex-wrap: wrap; }
+@media (max-width: 600px) { .product-actions > * { flex: 1 1 100%; box-sizing: border-box; text-align: center; } }
+button.btn-cyan { border: 0; cursor: pointer; font-family: inherit; }

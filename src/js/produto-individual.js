@@ -30,7 +30,6 @@ function renderRelated(product) {
                         <span class="product-spec-pill">🔌 ${rel.connector}</span>
                     </div>
                     <div class="product-card-footer">
-                        <span class="product-card-price">${rel.price}</span>
                         <span class="product-card-btn">Ver Produto &rarr;</span>
                     </div>
                 </a>
@@ -45,7 +44,6 @@ function updateProductDisplay(product, variants=[]) {
     const titleEl = document.getElementById('product-title');
     const skuEl = document.getElementById('product-sku');
     const descEl = document.getElementById('product-description');
-    const priceEl = document.getElementById('product-price');
     const mainImgEl = document.getElementById('main-product-img');
     const specsContainer = document.getElementById('specs-grid');
     const btnRevender = document.getElementById('btn-revender');
@@ -54,7 +52,6 @@ function updateProductDisplay(product, variants=[]) {
     if (titleEl) titleEl.textContent = product.name;
     if (skuEl) skuEl.textContent = `Código: ${product.code}`;
     if (descEl) descEl.textContent = getProductDescription(product);
-    if (priceEl) priceEl.textContent = product.price;
 
     // Badges (e.g., Lançamento, Pacote) - only visible for specific CS products
     let badgesEl = document.getElementById('product-badges');
@@ -111,7 +108,6 @@ function updateProductDisplay(product, variants=[]) {
             <div class="spec-box"><span>Conector:</span><p>${product.connector}</p></div>
             <div class="spec-box"><span>Cor / Acabamento:</span><p>${displayColor}</p></div>
             <div class="spec-box"><span>Tipo / Sinal:</span><p>${product.subtype}</p></div>
-            <div class="spec-box"><span>Preço de Tabela:</span><p style="color: var(--primary-cyan); font-weight: bold;">${product.price}</p></div>
             <div class="spec-box"><span>Blindagem:</span><p>Dupla Cobre Oferecendo Som Limpo</p></div>
             <div class="spec-box"><span>Garantia:</span><p>5 Anos de Fábrica</p></div>
         `;
@@ -129,6 +125,9 @@ function updateProductDisplay(product, variants=[]) {
             });
         }
     }
+
+    const btnCotar = document.getElementById('btn-cotar');
+    if (btnCotar) btnCotar.dataset.orc = `${product.name} (código ${product.code})`;
 
     if (btnRevender) {
         btnRevender.href = `quero-revender.html?code=${encodeURIComponent(product.code)}`;
